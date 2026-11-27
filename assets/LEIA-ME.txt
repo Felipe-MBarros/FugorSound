@@ -1,0 +1,28 @@
+FUGORSOUND - ARQUIVOS DE MIDIA ESPERADOS PELO SITE
+==================================================
+Coloque os arquivos do grupo exatamente com estes nomes e caminhos
+(ou altere o caminho no index.html / js/midi.js).
+
+ORIGINAIS OBRIGATORIOS (1 de cada tipo)
+  assets/img/grupo.jpg                 Imagem matricial - foto do grupo (GIMP)
+  assets/img/onda-sonora.svg           Imagem vetorial  (Inkscape)  *ja existe um desenho de EXEMPLO: refaca no Inkscape*
+  assets/audio/gravacao-antes.wav      Audio digitalizado - gravacao bruta (Audacity)
+  assets/audio/gravacao-depois.wav     Audio digitalizado - gravacao tratada
+  assets/midi/melodia.mid              Musica MIDI (MuseScore ou LMMS)  *ja existe uma melodia de EXEMPLO: substitua*
+  assets/video/processo-edicao.mp4     Video (Shotcut)
+  assets/animacao/amostragem.mp4       Animacao (Synfig Studio) - opcional: tambem .webm
+
+OPCIONAIS
+  assets/img/video-capa.jpg            Capa do video
+  assets/audio/melodia-gravada.mp3     Mesma melodia exportada em audio
+
+COMO ABRIR O SITE
+  - Basta abrir index.html no navegador. O leitor MIDI precisa de servidor local
+    para carregar o .mid automaticamente: no VS Code use a extensao "Live Server"
+    ou rode "python -m http.server" nesta pasta e abra http://localhost:8000.
+    Sem servidor, o site mostra um botao para carregar o .mid manualmente.
+
+DICAS
+  - Videos: H.264 + AAC em .mp4 funcionam em todos os navegadores.
+  - Fotos: JPG ate ~1600 px de largura para carregar rapido.
+  - Se usar qualquer material de terceiros, registre na secao Creditos (index.html).
