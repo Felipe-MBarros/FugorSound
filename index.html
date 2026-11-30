@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FugorSound — Áudio Digital para Sistemas Multimídia</title>
+<meta name="description" content="Software educacional interativo sobre áudio digital. Projeto da disciplina de Sistemas Multimídia.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <a class="brand" href="#home" data-go="home" aria-label="FugorSound — início">
+    <svg viewBox="0 0 48 24" width="44" height="22" aria-hidden="true">
+      <path d="M0 12 Q6 0 12 12 T24 12 T36 12 T48 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span>Fugor<b>Sound</b></span>
+  </a>
+  <span class="tagline">Áudio digital para Sistemas Multimídia</span>
+</header>
+
+<div class="layout">
+
+  <nav id="menu" aria-label="Menu principal">
+    <p class="menu-title">Explore na ordem que quiser</p>
+    <ul>
+      <li><a href="#home" data-go="home"><i>⌂</i> Início</a></li>
+      <li><a href="#fundamentos" data-go="fundamentos" data-track><i>〰</i> Fundamentos do som</a></li>
+      <li><a href="#digitalizacao" data-go="digitalizacao" data-track><i>▥</i> Digitalização</a></li>
+      <li><a href="#formatos" data-go="formatos" data-track><i>▤</i> Formatos e compressão</a></li>
+      <li><a href="#midi" data-go="midi" data-track><i>♪</i> Áudio vs MIDI</a></li>
+      <li><a href="#edicao" data-go="edicao" data-track><i>✂</i> Edição de áudio</a></li>
+      <li><a href="#quiz" data-go="quiz" data-track><i>?</i> Quiz</a></li>
+      <li><a href="#equipe" data-go="equipe"><i>☺</i> Equipe</a></li>
+      <li><a href="#creditos" data-go="creditos"><i>©</i> Créditos</a></li>
+    </ul>
+    <div class="progress" aria-live="polite">
+      <div class="bar"><span id="progress-fill"></span></div>
+      <small id="progress-text">0 de 6 seções visitadas</small>
+    </div>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== INÍCIO ===================== -->
+    <section class="panel" id="p-home">
+      <h1>Bem-vindo ao <span class="grad">FugorSound</span></h1>
+      <p class="lead">Aqui você vai entender como o som vira dados dentro do computador: o que é uma onda sonora, como ela é digitalizada, quais formatos existem e como o áudio é editado.</p>
+
+      <div class="callout">
+        <strong>Navegação livre.</strong> Não existe ordem obrigatória. Clique em qualquer tópico do menu ao lado (ou nos cartões abaixo), volte quando quiser e teste o conhecimento no Quiz quando se sentir pronto.
+      </div>
+
+      <div class="cards">
+        <a class="card" href="#fundamentos" data-go="fundamentos"><h3>〰 Fundamentos do som</h3><p>Frequência, amplitude, timbre e decibéis, com um gerador de ondas que você pode ouvir.</p></a>
+        <a class="card" href="#digitalizacao" data-go="digitalizacao"><h3>▥ Digitalização</h3><p>Amostragem, quantização e Nyquist em um simulador interativo.</p></a>
+        <a class="card" href="#formatos" data-go="formatos"><h3>▤ Formatos e compressão</h3><p>WAV, FLAC, MP3, OGG e uma calculadora de tamanho de arquivo.</p></a>
+        <a class="card" href="#midi" data-go="midi"><h3>♪ Áudio vs MIDI</h3><p>Som gravado ou instruções musicais? Ouça e compare.</p></a>
+        <a class="card" href="#edicao" data-go="edicao"><h3>✂ Edição de áudio</h3><p>Antes e depois de um tratamento real, com vídeo do processo.</p></a>
+        <a class="card" href="#quiz" data-go="quiz"><h3>? Quiz</h3><p>Perguntas sorteadas a cada execução e seu percentual de acertos no final.</p></a>
+      </div>
+    </section>
+
+    <!-- ===================== FUNDAMENTOS ===================== -->
+    <section class="panel" id="p-fundamentos" hidden>
+      <h2 tabindex="-1">Fundamentos do som</h2>
+      <p class="lead">Som é uma vibração mecânica que se propaga por um meio (como o ar) em forma de onda. O microfone converte essa variação de pressão em um sinal elétrico, que é o ponto de partida do áudio digital.</p>
+
+      <div class="grid2">
+        <div class="box"><h3>Frequência (Hz)</h3><p>Quantas oscilações por segundo. Define a <em>altura</em>: graves (baixa frequência) e agudos (alta). O ouvido humano percebe, em média, de 20 Hz a 20 kHz.</p></div>
+        <div class="box"><h3>Amplitude</h3><p>Tamanho da oscilação. Define a <em>intensidade</em> (volume). Em áudio, costuma ser medida em decibéis (dB), uma escala logarítmica.</p></div>
+        <div class="box"><h3>Timbre</h3><p>É o que diferencia um violão de um piano tocando a mesma nota com a mesma intensidade. Vem da combinação de harmônicos.</p></div>
+        <div class="box"><h3>Duração</h3><p>Por quanto tempo o som dura. Junto com a taxa de amostragem, define quantos dados serão gerados.</p></div>
+      </div>
+
+      <h3>Gerador de ondas</h3>
+      <p>Mexa nos controles e veja a forma da onda mudar. Use o botão para ouvir o tom (comece com o volume do aparelho baixo).</p>
+      <div class="lab">
+        <canvas id="wave-canvas" width="800" height="240" role="img" aria-label="Gráfico de uma onda senoidal"></canvas>
+        <div class="controls">
+          <label>Frequência: <output id="wave-freq-out">440 Hz</output>
+            <input id="wave-freq" type="range" min="100" max="1000" step="10" value="440"></label>
+          <label>Amplitude: <output id="wave-amp-out">0,80</output>
+            <input id="wave-amp" type="range" min="0.1" max="1" step="0.05" value="0.8"></label>
+          <button id="wave-play" class="btn" type="button">▶ Ouvir tom</button>
+        </div>
+        <p class="readout" id="wave-readout"></p>
+      </div>
+
+      <h3>Diagrama da onda <small class="tag">Imagem vetorial</small></h3>
+      <figure class="media-slot" data-kind="Imagem vetorial (SVG)">
+        <img class="media-el" src="assets/img/onda-sonora.svg" alt="Diagrama de uma onda sonora com amplitude, período e comprimento de onda indicados">
+        <div class="slot-missing"><b>Imagem vetorial não encontrada</b><span>Coloque o desenho feito no Inkscape em <code>assets/img/onda-sonora.svg</code></span></div>
+        <figcaption>Desenho vetorial: como é um SVG, a imagem pode ser ampliada sem perder qualidade.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== DIGITALIZAÇÃO ===================== -->
+    <section class="panel" id="p-digitalizacao" hidden>
+      <h2 tabindex="-1">Digitalização do áudio</h2>
+      <p class="lead">O computador só entende números. Para guardar um som, é preciso transformar a onda contínua (analógica) em uma sequência de valores (digital). Esse processo se chama <strong>PCM</strong> e tem duas etapas principais.</p>
+
+      <div class="grid2">
+        <div class="box"><h3>1. Amostragem</h3><p>A onda é "medida" em intervalos regulares. A <em>taxa de amostragem</em> diz quantas medidas por segundo: 44.100 Hz no CD, 48.000 Hz em vídeo, 8.000 Hz em telefonia.</p></div>
+        <div class="box"><h3>2. Quantização</h3><p>Cada medida é arredondada para um nível disponível. A <em>profundidade de bits</em> define quantos níveis existem: 8 bits = 256, 16 bits = 65.536, 24 bits = 16.777.216.</p></div>
+      </div>
+
+      <div class="callout"><strong>Teorema de Nyquist:</strong> para representar uma frequência sem distorção, a taxa de amostragem precisa ser <em>maior que o dobro</em> dela. Por isso o CD usa 44,1 kHz: cobre os 20 kHz que a gente ouve.</div>
+
+      <h3>Simulador de amostragem</h3>
+      <p>A linha clara é o sinal analógico. Os pontos são as amostras e a escada colorida é o sinal digital. Aumente a frequência do sinal acima da metade da taxa de amostragem e observe o <strong>aliasing</strong> (linha pontilhada).</p>
+      <div class="lab">
+        <canvas id="samp-canvas" width="800" height="300" role="img" aria-label="Simulador de amostragem e quantização"></canvas>
+        <div class="controls">
+          <label>Frequência do sinal: <output id="samp-f-out">5 Hz</output>
+            <input id="samp-f" type="range" min="1" max="40" step="1" value="5"></label>
+          <label>Taxa de amostragem: <output id="samp-sr-out">32 Hz</output>
+            <input id="samp-sr" type="range" min="4" max="100" step="1" value="32"></label>
+          <label>Profundidade: <output id="samp-b-out">3 bits</output>
+            <input id="samp-b" type="range" min="1" max="8" step="1" value="3"></label>
+        </div>
+        <p class="readout" id="samp-readout"></p>
+        <p class="note">Os valores do simulador estão em escala reduzida (alguns Hz) só para o desenho caber na tela. A lógica é a mesma de um áudio real com milhares de amostras por segundo.</p>
+      </div>
+
+      <h3>Animação da amostragem <small class="tag">Animação</small></h3>
+      <figure class="media-slot" data-kind="Animação">
+        <video class="media-el" controls loop muted playsinline preload="metadata">
+          <source src="assets/animacao/amostragem.mp4" type="video/mp4">
+          <source src="assets/animacao/amostragem.webm" type="video/webm">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+        <div class="slot-missing"><b>Animação não encontrada</b><span>Exporte a animação do Synfig Studio para <code>assets/animacao/amostragem.mp4</code></span></div>
+        <figcaption>Animação: uma onda sendo "fatiada" em amostras e depois quantizada.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== FORMATOS ===================== -->
+    <section class="panel" id="p-formatos" hidden>
+      <h2 tabindex="-1">Formatos e compressão</h2>
+      <p class="lead">Áudio sem compressão ocupa muito espaço. Os formatos se dividem em <strong>sem compressão</strong>, <strong>compressão sem perda</strong> e <strong>compressão com perda</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Formato</th><th>Tipo</th><th>Características</th><th>Uso comum</th></tr></thead>
+          <tbody>
+            <tr><td>WAV</td><td>Sem compressão (PCM)</td><td>Qualidade total, arquivos grandes</td><td>Gravação e edição</td></tr>
+            <tr><td>FLAC</td><td>Compressão sem perda</td><td>Reduz o tamanho e reconstrói o áudio idêntico</td><td>Arquivamento, áudio de alta fidelidade</td></tr>
+            <tr><td>MP3</td><td>Compressão com perda</td><td>Descarta o que o ouvido percebe menos (psicoacústica)</td><td>Distribuição, música portátil</td></tr>
+            <tr><td>AAC</td><td>Compressão com perda</td><td>Em geral melhor que o MP3 na mesma taxa</td><td>Streaming, vídeo</td></tr>
+            <tr><td>OGG Vorbis</td><td>Compressão com perda</td><td>Formato aberto e livre de patentes</td><td>Jogos, web</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="box"><h3>Como a compressão com perda funciona</h3><p>Ela explora o <em>mascaramento</em>: sons fracos próximos a sons fortes ficam inaudíveis, então podem ser descartados. Quanto menor o <em>bitrate</em> (kbps), menor o arquivo e maior a perda.</p></div>
+        <div class="box"><h3>Bitrate</h3><p>É a quantidade de dados por segundo. Um MP3 de 128 kbps usa 16 KB por segundo; o áudio de CD sem compressão usa 1.411 kbps.</p></div>
+      </div>
+
+      <h3>Calculadora de tamanho</h3>
+      <p>Tamanho (bytes) = taxa de amostragem × (bits ÷ 8) × canais × segundos.</p>
+      <div class="lab">
+        <div class="controls form">
+          <label>Taxa de amostragem
+            <select id="calc-rate"><option value="8000">8.000 Hz (telefone)</option><option value="22050">22.050 Hz</option><option value="44100" selected>44.100 Hz (CD)</option><option value="48000">48.000 Hz (vídeo)</option><option value="96000">96.000 Hz</option></select></label>
+          <label>Profundidade
+            <select id="calc-bits"><option value="8">8 bits</option><option value="16" selected>16 bits</option><option value="24">24 bits</option></select></label>
+          <label>Canais
+            <select id="calc-ch"><option value="1">Mono</option><option value="2" selected>Estéreo</option></select></label>
+          <label>Duração (segundos)
+            <input id="calc-sec" type="number" min="1" max="7200" value="60"></label>
+        </div>
+        <p class="readout" id="calc-out"></p>
+      </div>
+    </section>
+
+    <!-- ===================== MIDI ===================== -->
+    <section class="panel" id="p-midi" hidden>
+      <h2 tabindex="-1">Áudio digitalizado vs MIDI</h2>
+      <p class="lead">Os dois são "áudio digital", mas guardam coisas muito diferentes. O áudio digitalizado guarda <em>o som</em> (amostras). O MIDI guarda <em>instruções</em>: qual nota, quando, com que força e em qual instrumento.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Áudio digitalizado</th><th>MIDI</th></tr></thead>
+          <tbody>
+            <tr><td>O que guarda</td><td>Amostras da onda sonora</td><td>Eventos musicais (notas, duração, instrumento)</td></tr>
+            <tr><td>Tamanho</td><td>Grande</td><td>Muito pequeno (poucos KB)</td></tr>
+            <tr><td>Som final</td><td>Sempre igual</td><td>Depende do sintetizador que toca</td></tr>
+            <tr><td>Edição</td><td>Difícil trocar uma nota</td><td>Fácil: mudar nota, andamento ou instrumento</td></tr>
+            <tr><td>Serve para</td><td>Voz, efeitos, gravações reais</td><td>Música instrumental, trilhas leves</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Toque o MIDI <small class="tag">Música MIDI</small></h3>
+      <p>O arquivo abaixo é lido pelo próprio site, e o navegador sintetiza as notas. Repare no "piano roll": cada barra é uma nota.</p>
+      <div class="lab">
+        <canvas id="midi-canvas" width="800" height="200" role="img" aria-label="Piano roll da música MIDI"></canvas>
+        <div class="controls">
+          <button id="midi-play" class="btn" type="button" disabled>▶ Tocar</button>
+          <button id="midi-stop" class="btn ghost" type="button" disabled>■ Parar</button>
+          <a id="midi-download" class="btn ghost" href="assets/midi/melodia.mid" download>⬇ Baixar .mid</a>
+          <label class="file" id="midi-file-wrap" hidden>Carregar .mid manualmente <input id="midi-file" type="file" accept=".mid,.midi"></label>
+        </div>
+        <p class="readout" id="midi-status">Carregando…</p>
+      </div>
+
+      <h3>A mesma música em áudio digitalizado <small class="tag">Áudio</small></h3>
+      <figure class="media-slot" data-kind="Áudio digitalizado (opcional)" data-optional>
+        <audio class="media-el" controls preload="metadata">
+          <source src="assets/audio/melodia-gravada.mp3" type="audio/mpeg">
+          Seu navegador não suporta áudio HTML5.
+        </audio>
+        <div class="slot-missing"><b>Áudio da melodia não encontrado (opcional)</b><span>Exporte o MIDI como áudio em <code>assets/audio/melodia-gravada.mp3</code></span></div>
+        <figcaption>Compare o tamanho dos dois arquivos: o MIDI costuma ser centenas de vezes menor.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== EDIÇÃO ===================== -->
+    <section class="panel" id="p-edicao" hidden>
+      <h2 tabindex="-1">Edição de áudio</h2>
+      <p class="lead">Uma gravação crua quase nunca fica pronta de primeira. Editores como o Audacity permitem limpar e ajustar o som antes de usá-lo em um sistema multimídia.</p>
+
+      <ol class="steps">
+        <li><b>Gravar</b> em boa taxa (44,1 ou 48 kHz) e 16 bits ou mais, evitando estourar o nível (clipping).</li>
+        <li><b>Reduzir ruído</b>: o editor aprende o perfil do ruído de fundo e o atenua.</li>
+        <li><b>Normalizar</b>: ajusta o volume para um nível-alvo, sem distorcer.</li>
+        <li><b>Cortar e aplicar fade</b>: remove silêncios nas pontas e suaviza começo e fim.</li>
+        <li><b>Exportar</b> no formato certo para o uso (WAV para editar, MP3/OGG para a web).</li>
+      </ol>
+
+      <h3>Antes e depois <small class="tag">Áudio</small></h3>
+      <div class="grid2">
+        <figure class="media-slot" data-kind="Áudio original (antes)">
+          <p class="label-ba">Antes (gravação bruta)</p>
+          <audio class="media-el" controls preload="metadata"><source src="assets/audio/gravacao-antes.wav" type="audio/wav"></audio>
+          <div class="slot-missing"><b>Áudio "antes" não encontrado</b><span>Coloque em <code>assets/audio/gravacao-antes.wav</code></span></div>
+        </figure>
+        <figure class="media-slot" data-kind="Áudio tratado (depois)">
+          <p class="label-ba">Depois (tratado no Audacity)</p>
+          <audio class="media-el" controls preload="metadata"><source src="assets/audio/gravacao-depois.wav" type="audio/wav"></audio>
+          <div class="slot-missing"><b>Áudio "depois" não encontrado</b><span>Coloque em <code>assets/audio/gravacao-depois.wav</code></span></div>
+        </figure>
+      </div>
+
+      <h3>Como foi feito <small class="tag">Vídeo</small></h3>
+      <figure class="media-slot" data-kind="Vídeo">
+        <video class="media-el" controls playsinline preload="metadata" poster="assets/img/video-capa.jpg">
+          <source src="assets/video/processo-edicao.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+        <div class="slot-missing"><b>Vídeo não encontrado</b><span>Exporte o vídeo do Shotcut para <code>assets/video/processo-edicao.mp4</code></span></div>
+        <figcaption>Vídeo do grupo mostrando a gravação e o tratamento do áudio.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section class="panel" id="p-quiz" hidden>
+      <h2 tabindex="-1">Quiz</h2>
+      <div id="quiz-root"></div>
+    </section>
+
+    <!-- ===================== EQUIPE ===================== -->
+    <section class="panel" id="p-equipe" hidden>
+      <h2 tabindex="-1">Equipe</h2>
+      <p class="lead">Projeto desenvolvido para a disciplina de Sistemas Multimídia (Unidade 2).</p>
+
+      <figure class="media-slot team" data-kind="Imagem matricial (foto do grupo)">
+        <img class="media-el" src="assets/img/grupo.jpg" alt="Foto do grupo de desenvolvimento do FugorSound">
+        <div class="slot-missing"><b>Foto do grupo não encontrada</b><span>Coloque a foto em <code>assets/img/grupo.jpg</code></span></div>
+        <figcaption><strong>Grupo de desenvolvimento</strong></figcaption>
+      </figure>
+
+      <ul class="members">
+        <li>Brenno Henrique Souza Gomes</li>
+        <li>Felipe Mesquita de Barros</li>
+        <li>João Vinícius Moura Vasconcelos</li>
+        <li>José Gabriel Lourenço da Silva</li>
+        <li>Mirele Loureiro de Oliveira</li>
+      </ul>
+    </section>
+
+    <!-- ===================== CRÉDITOS ===================== -->
+    <section class="panel" id="p-creditos" hidden>
+      <h2 tabindex="-1">Créditos e licenças</h2>
+      <p class="lead">Transparência sobre o que foi produzido pelo grupo e o que veio de fora.</p>
+
+      <h3>Mídias originais do grupo</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mídia</th><th>Onde aparece</th><th>Ferramenta</th></tr></thead>
+          <tbody>
+            <tr><td>Imagem matricial</td><td>Foto da equipe</td><td>Câmera + GIMP</td></tr>
+            <tr><td>Imagem vetorial</td><td>Diagrama da onda sonora</td><td>Inkscape</td></tr>
+            <tr><td>Áudio digitalizado</td><td>Gravação antes/depois</td><td>Audacity</td></tr>
+            <tr><td>Música MIDI</td><td>Melodia da seção Áudio vs MIDI</td><td>MuseScore ou LMMS</td></tr>
+            <tr><td>Vídeo</td><td>Processo de edição</td><td>Shotcut</td></tr>
+            <tr><td>Animação</td><td>Amostragem de uma onda</td><td>Synfig Studio</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Conteúdo de terceiros</h3>
+      <p>Se algum material externo for usado (imagem, som, texto), ele deve ter licença que permita o uso (CC0, CC BY, domínio público) e ser listado aqui com autor, título, link e licença.</p>
+      <div class="table-wrap">
+        <table id="ext-credits">
+          <thead><tr><th>Item</th><th>Autor</th><th>Fonte (link)</th><th>Licença</th></tr></thead>
+          <tbody><tr><td colspan="4" class="muted">Nenhum conteúdo de terceiros utilizado até o momento.</td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>Tecnologias do site</h3>
+      <p>HTML5, CSS3 e JavaScript puros, sem bibliotecas externas. Os sons dos simuladores são gerados pela Web Audio API do navegador, e o MIDI é lido e sintetizado por código próprio do projeto.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">FugorSound · Sistemas Multimídia · Protótipo educacional</footer>
+
+<script src="js/app.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
