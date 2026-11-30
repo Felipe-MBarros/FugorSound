@@ -145,3 +145,6 @@ td:first-child{font-weight:600}
 /* ajustes finos */
 h2:focus-visible{outline:none}
 #menu a{padding-right:2rem}
+
+/* garante que o atributo hidden sempre esconda o elemento */
+[hidden]{display:none!important}

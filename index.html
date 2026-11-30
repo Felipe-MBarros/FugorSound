@@ -34,7 +34,6 @@
       <li><a href="#edicao" data-go="edicao" data-track><i>✂</i> Edição de áudio</a></li>
       <li><a href="#quiz" data-go="quiz" data-track><i>?</i> Quiz</a></li>
       <li><a href="#equipe" data-go="equipe"><i>☺</i> Equipe</a></li>
-      <li><a href="#creditos" data-go="creditos"><i>©</i> Créditos</a></li>
     </ul>
     <div class="progress" aria-live="polite">
       <div class="bar"><span id="progress-fill"></span></div>
@@ -208,15 +207,6 @@
         <p class="readout" id="midi-status">Carregando…</p>
       </div>
 
-      <h3>A mesma música em áudio digitalizado <small class="tag">Áudio</small></h3>
-      <figure class="media-slot" data-kind="Áudio digitalizado (opcional)" data-optional>
-        <audio class="media-el" controls preload="metadata">
-          <source src="assets/audio/melodia-gravada.mp3" type="audio/mpeg">
-          Seu navegador não suporta áudio HTML5.
-        </audio>
-        <div class="slot-missing"><b>Áudio da melodia não encontrado (opcional)</b><span>Exporte o MIDI como áudio em <code>assets/audio/melodia-gravada.mp3</code></span></div>
-        <figcaption>Compare o tamanho dos dois arquivos: o MIDI costuma ser centenas de vezes menor.</figcaption>
-      </figure>
     </section>
 
     <!-- ===================== EDIÇÃO ===================== -->
@@ -283,38 +273,6 @@
       </ul>
     </section>
 
-    <!-- ===================== CRÉDITOS ===================== -->
-    <section class="panel" id="p-creditos" hidden>
-      <h2 tabindex="-1">Créditos e licenças</h2>
-      <p class="lead">Transparência sobre o que foi produzido pelo grupo e o que veio de fora.</p>
-
-      <h3>Mídias originais do grupo</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Mídia</th><th>Onde aparece</th><th>Ferramenta</th></tr></thead>
-          <tbody>
-            <tr><td>Imagem matricial</td><td>Foto da equipe</td><td>Câmera + GIMP</td></tr>
-            <tr><td>Imagem vetorial</td><td>Diagrama da onda sonora</td><td>Inkscape</td></tr>
-            <tr><td>Áudio digitalizado</td><td>Gravação antes/depois</td><td>Audacity</td></tr>
-            <tr><td>Música MIDI</td><td>Melodia da seção Áudio vs MIDI</td><td>MuseScore ou LMMS</td></tr>
-            <tr><td>Vídeo</td><td>Processo de edição</td><td>Shotcut</td></tr>
-            <tr><td>Animação</td><td>Amostragem de uma onda</td><td>Synfig Studio</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Conteúdo de terceiros</h3>
-      <p>Se algum material externo for usado (imagem, som, texto), ele deve ter licença que permita o uso (CC0, CC BY, domínio público) e ser listado aqui com autor, título, link e licença.</p>
-      <div class="table-wrap">
-        <table id="ext-credits">
-          <thead><tr><th>Item</th><th>Autor</th><th>Fonte (link)</th><th>Licença</th></tr></thead>
-          <tbody><tr><td colspan="4" class="muted">Nenhum conteúdo de terceiros utilizado até o momento.</td></tr></tbody>
-        </table>
-      </div>
-
-      <h3>Tecnologias do site</h3>
-      <p>HTML5, CSS3 e JavaScript puros, sem bibliotecas externas. Os sons dos simuladores são gerados pela Web Audio API do navegador, e o MIDI é lido e sintetizado por código próprio do projeto.</p>
-    </section>
 
   </main>
 </div>
